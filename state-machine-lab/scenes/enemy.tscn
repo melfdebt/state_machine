@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cgexiq5gawc5t"]
+
+[ext_resource type="Script" uid="uid://doowgrk6w4ng1" path="res://scripts/enemy/Enemy.cs" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://tkw6aibhhh2n" path="res://scripts/core/StateMachine.cs" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://bswia5knjc2hs" path="res://scripts/enemy/EnemyHealth.cs" id="3_4ra3w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rub7e"]
+albedo_color = Color(0.9372549, 0.26666668, 0.26666668, 1)
+roughness = 0.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ntbkr"]
+material = SubResource("StandardMaterial3D_rub7e")
+radius = 0.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i75m2"]
+radius = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_trhxe"]
+radius = 10.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1461946104]
+script = ExtResource("1_md0e3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=165323068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_ntbkr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1618712478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_i75m2")
+
+[node name="detectionArea" type="Area3D" parent="." unique_id=1413270393]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detectionArea" unique_id=1789232795]
+shape = SubResource("SphereShape3D_trhxe")
+
+[node name="stateMachine" type="Node" parent="." unique_id=1203058803]
+script = ExtResource("2_4ra3w")
+
+[node name="EnemyHealth" type="Node" parent="." unique_id=1333984996]
+script = ExtResource("3_4ra3w")
+metadata/_custom_type_script = "uid://bswia5knjc2hs"

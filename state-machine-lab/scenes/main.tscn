@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://wpjfwmy2r5u8"]
+
+[ext_resource type="PackedScene" uid="uid://boa7ljf80leih" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cgexiq5gawc5t" path="res://scenes/enemy.tscn" id="2_sugp2"]
+
+[sub_resource type="Environment" id="Environment_rub7e"]
+background_mode = 1
+background_color = Color(0.1254902, 0.15294118, 0.20784314, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6627451, 0.7137255, 0.7882353, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i75m2"]
+albedo_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntbkr"]
+material = SubResource("StandardMaterial3D_i75m2")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ntbkr"]
+size = Vector3(20, 1, 20)
+
+[node name="Main" type="Node3D" unique_id=394453297]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=755298093]
+environment = SubResource("Environment_rub7e")
+
+[node name="arena" type="StaticBody3D" parent="." unique_id=818971306]
+
+[node name="floor" type="MeshInstance3D" parent="arena" unique_id=1817464485]
+mesh = SubResource("BoxMesh_ntbkr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="arena" unique_id=1404093492]
+shape = SubResource("BoxShape3D_ntbkr")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=195764394]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_color = Color(1, 0.9411765, 0.84705883, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="MainCamera" type="Camera3D" parent="." unique_id=1550459920]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 16, 20)
+fov = 60.0
+
+[node name="Player" parent="." unique_id=557628297 node_paths=PackedStringArray("Enemy") instance=ExtResource("1_0wfyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 0)
+Enemy = NodePath("../Enemy")
+
+[node name="Enemy" parent="." unique_id=1461946104 node_paths=PackedStringArray("_player", "PatrolPoints") instance=ExtResource("2_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 0)
+_player = NodePath("../Player")
+PatrolPoints = [NodePath("../PatrolPoints/point1"), NodePath("../PatrolPoints/point2")]
+
+[node name="PatrolPoints" type="Node3D" parent="." unique_id=1362114591]
+
+[node name="point1" type="Marker3D" parent="PatrolPoints" unique_id=965879765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -5)
+
+[node name="point2" type="Marker3D" parent="PatrolPoints" unique_id=751105372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 5)
